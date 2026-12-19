@@ -7,32 +7,119 @@ export const profile = {
   whatsapp: "https://wa.me/+9779763774451",
 }
 
-export const aboutLinks = [
-  ["Newar Samaj", "https://newarsamaj-eight.vercel.app"],
+      export const aboutLinks = [
+          ["Nirnaaya AI", "https://nirnaaya.vercel.app"],
   ["Medicare Nepal", "https://medicarenepal.vercel.app/"],
   ["Jobde", "https://jobde.vercel.app"],
+      ["Newar Samaj", "https://newarsamaj-eight.vercel.app"],
   ["MausamNow", "https://mausamnow-orpin.vercel.app"],
   ["DANGOL AI", "https://raman1224.github.io/DANGOL_AI"],
-  ["Translator AI", "https://raman1224.github.io/englishtonepali/"],
-]
+      ["Life Positive Mission", "https://lpm.org.np/"],
+      ]
+
 
 export const highlights = [
-  { icon: "Code", title: "Frontend Development", description: "Experienced in HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Next js, Api Integration, Rest API, Git and GitHub etc" },
-  { icon: "Code", title: "Backend Development", description: "Experienced in Node.js, Express.js, MongoDB, Authentication, REST API, JavaScript, TypeScript and Render etc." },
-  { icon: "Lightbulb", title: "AI Innovation", description: "Creator of AI-powered Web applications including Newar Samaj, Medicare Nepal, and Translator AI" },
-  { icon: "Users", title: "Learning Journey", description: "Continuously expanding knowledge through personal projects and coursework" },
-]
+  {
+    icon: "Code",
+    title: "Frontend Development",
+    description:
+      "Building responsive and interactive web applications using HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React.js, Next.js, and modern UI libraries with REST API integration."
+  },
+  {
+    icon: "Server",
+    title: "Backend Development",
+    description:
+      "Developing scalable backend applications using Node.js, Express.js, MongoDB, PostgreSQL, Redis, authentication, REST APIs, and database management."
+  },
+  {
+    icon: "Brain",
+    title: "AI Integration & Engineering",
+    description:
+      "Building AI-powered applications using LLMs, LangChain, LangGraph, embeddings, vector databases, RAG pipelines, AI agents, and model integrations."
+  },
+  {
+    icon: "Cloud",
+    title: "DevOps & Deployment",
+    description:
+      "Working with Docker, containerization, CI/CD pipelines, GitHub Actions, environment configuration, and application deployment using Render and Vercel."
+  },
+];
+
+
 
 export const skillCategories = [
-  { title: "Frontend Development", skills: [
-    ["HTML", 99, "Advanced"], ["CSS", 99, "Advanced"], ["Tailwind CSS", 95, "Advanced"], ["JavaScript", 95, "Advanced"],
-    ["TypeScript", 90, "Full"], ["React.js", 95, "Advanced"], ["Next.js", 96, "Advanced"], ["Responsive Design", 95, "Advanced"], ["API Integration", 90, "Advanced"] ] },
-  { title: "Backend & Database", skills: [
-    ["Node.js", 100, "Advanced"], ["Express.js", 88, "Advanced"], ["Authentication", 90, "Advanced"], ["MongoDB", 99, "Advanced"], ["PostgreSQL", 90, "Advanced"], ["Redis", 85, "Full"] ] },
-  { title: "Programming Languages", skills: [["Python", 80, "Intermediate"], ["C", 85, "Full"], ["JavaScript", 95, "Advanced"]] },
-  { title: "Tools & Version Control", skills: [
-    ["Git", 100, "Advanced"], ["GitHub", 100, "Advanced"], ["Docker", 80, "Intermediate"], ["CI/CD", 75, "Intermediate"], ["Figma", 90, "Advanced"], ["Vercel", 100, "Advanced"], ["Render", 90, "Advanced"] ] },
-]
+  {
+    title: "Frontend Development",
+    skills: [
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "JavaScript",
+      "TypeScript",
+      "React.js",
+      "Next.js",
+      "Responsive Design",
+      "Redux Toolkit",
+      "TanStack Query",
+      "API Integration",
+    ],
+  },
+  {
+    title: "Backend & Database",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "REST API Development",
+      "Authentication & Authorization",
+      "MongoDB",
+      "PostgreSQL",
+      "Redis",
+      "Prisma ORM",
+      "WebSockets",
+    ],
+  },
+  {
+    title: "AI & LLM Engineering",
+    skills: [
+      "LLM Integration",
+      "LangChain",
+      "LangGraph",
+      "AI Agents",
+      "Prompt Engineering",
+      "Embeddings",
+      "Vector Databases",
+      "RAG Pipelines",
+      "Gemini API",
+      "Groq API",
+    ],
+  },
+  {
+    title: "DevOps & Deployment",
+    skills: [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Docker Compose",
+      "CI/CD",
+      "GitHub Actions",
+      "Vercel",
+      "Render",
+      "Environment & Secrets Management",
+    ],
+  },
+  {
+    title: "Programming Languages & Tools",
+    skills: [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "C",
+      "Figma",
+      "Postman",
+    ],
+  },
+];
+
 
 export const experiences = [
   { title: "MERN Stack Developer Intern", company: "SRIYOG Consulting", period: "Jun 2026 - Aug 2026", location: "Kathmandu, Nepal", type: "Internship",
@@ -71,23 +158,26 @@ export const experiences = [
 ]
 
 export const projects = [
+
   {
-    title: "NEWAR SAMAJ",
+    title: "Nirnaaya AI",
     description:
-      "Community website for Newar Samaj with event management and member portal.",
-    image: "newarsamaj.png",
+      "AI Agent for legal research and analysis, providing insights and recommendations based on case law and legal precedents.",
+    image: "ai.webp",
     technologies: [
       "Next.js",
-      "React.js",
       "TypeScript",
+      "Firebase",
       "Node.js",
+      "Express.js",
       "MongoDB",
-      "Tailwind CSS",
+      "AI Integration",
     ],
-    liveUrl: "https://newarsamaj.vercel.app/",
-    githubUrl: "https://github.com/raman1224/newarsamaj",
+    liveUrl: "https://nirnaaya.vercel.app",
+    githubUrl: "https://github.com/raman1224/ai-agent",
     featured: false,
   },
+  
   {
     title: "Medicare Nepal",
     description:
@@ -126,6 +216,23 @@ export const projects = [
     liveUrl: "https://jobde.vercel.app/",
     githubUrl: "https://github.com/raman1224/Jobde",
     featured: true,
+  },
+  {
+    title: "NEWAR SAMAJ",
+    description:
+      "Community website for Newar Samaj with event management and member portal.",
+    image: "newarsamaj.png",
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "Node.js",
+      "MongoDB",
+      "Tailwind CSS",
+    ],
+    liveUrl: "https://newarsamaj.vercel.app/",
+    githubUrl: "https://github.com/raman1224/newarsamaj",
+    featured: false,
   },
   {
     title: "Volleyball Tournament",

@@ -1,49 +1,25 @@
-/* index.css */
-@import "tailwindcss";
-
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --border: 214.3 31.8% 91.4%;
-}
-
-.dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --border: 217.2 32.6% 17.5%;
-}
-
-/* Apply the CSS variables */
-* {
-  border-color: hsl(var(--border));
-}
-
-body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
-}
-
-
+/* 1. Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap");
+
+/* 2. Tailwind CSS */
 @import "tailwindcss";
+
+/* 3. Custom variants */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* 4. Theme variables */
 :root {
-  --bg: #e7ebf3; --ink: #0c1230; --mute: #4d5575; --line: rgba(12, 18, 48, .16);
-  --panel: rgba(244, 246, 251, .82); --gold: #a86300; --blue: #2b46d9;
+  --bg: #e7ebf3;
+  --ink: #0c1230;
+  --mute: #4d5575;
+  --line: rgba(12, 18, 48, .16);
+
+  --panel: rgba(244, 246, 251, .82);
+  --gold: #a86300;
+  --blue: #2b46d9;
 }
+
+/* Remaining CSS goes below */
 .dark {
   --bg: #0a0f24; --ink: #ebe8dd; --mute: #98a0bd; --line: rgba(235, 232, 221, .14);
   --panel: rgba(16, 22, 48, .78); --gold: #f4b942; --blue: #8fa6ff;
@@ -156,3 +132,58 @@ a.contact-row:hover { padding-left: .6rem; }
 
 .cursor-ring { position: fixed; top: 0; left: 0; width: 28px; height: 28px; border: 1.5px solid var(--gold); border-radius: 50%; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .3s; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .bar i { transform: scaleX(var(--l)); } }
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#scene canvas {
+  display: block;
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Skills */
+.skill-category {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+
+.skill-heading {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--mute);
+  font-size: 0.92rem;
+  background: var(--panel);
+  transition: color 0.25s, border-color 0.25s,
+              transform 0.25s;
+}
+
+.skill-tag:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}

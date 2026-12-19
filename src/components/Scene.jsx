@@ -1,79 +1,154 @@
-import { useMemo, useRef } from "react"
-import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { Float, Points, PointMaterial } from "@react-three/drei"
 
-const cubes = [[-4, 2, -2], [4.5, -1.5, -3], [-3, -3, 0], [3, 3, -4], [0, -4, -2], [-5.5, 0, -5]]
 
-function World({ dark }) {
-  const group = useRef()
-  const knot = useRef()
-  const core = useRef()
-  const { viewport } = useThree()
-  const ink = dark ? "#ebe8dd" : "#0c1230"
-  const gold = dark ? "#f4b942" : "#a86300"
-  const blue = dark ? "#8fa6ff" : "#2b46d9"
+import { useMemo, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { Points, PointMaterial } from "@react-three/drei";
+import * as THREE from "three";
 
-  const dust = useMemo(() => {
-    const a = new Float32Array(2100)
-    for (let i = 0; i < a.length; i++) a[i] = (Math.random() - 0.5) * 24
-    return a
-  }, [])
+function ParticleWorld({ dark }) {
+  const particles = useRef(null);
 
-  useFrame(({ pointer, camera }, dt) => {
-    const max = document.documentElement.scrollHeight - window.innerHeight || 1
-    const p = window.scrollY / max
-    const k = Math.min(1, viewport.width / 10)
-    const g = group.current
-    g.scale.setScalar(0.7 + 0.3 * k)
-    g.rotation.y += (p * Math.PI * 4 + pointer.x * 0.5 - g.rotation.y) * 0.05
-    g.rotation.x += (p * 1.4 - pointer.y * 0.35 - g.rotation.x) * 0.05
-    g.position.x += (Math.cos(p * Math.PI * 3) * 2.6 * k - g.position.x) * 0.04
-    g.position.y += (-p * 1.5 - g.position.y) * 0.04
-    knot.current.rotation.z += dt * 0.12
-    core.current.rotation.x += dt * 0.5
-    core.current.rotation.y += dt * 0.35
-    camera.position.z += (9 - p * 2.5 - camera.position.z) * 0.05
-  })
+  const count = 650;
+
+  // Create initial particle positions
+  const { positions, seeds } = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    const seeds = [];
+
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 18;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+
+      seeds.push({
+        x: Math.random() * 2 - 1,
+        y: Math.random() * 2 - 1,
+        z: Math.random() * 2 - 1,
+        speed: 0.3 + Math.random() * 0.7,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+
+    return { positions, seeds };
+  }, []);
+
+  // Store initial positions separately
+  const original = useMemo(
+    () => positions.slice(),
+    [positions]
+  );
+
+  const target = useRef(0);
+  const current = useRef(0);
+  const time = useRef(0);
+
+  useFrame(({ pointer }, delta) => {
+    if (!particles.current) return;
+
+    time.current += delta;
+
+    const maxScroll =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const scroll = maxScroll > 0
+      ? window.scrollY / maxScroll
+      : 0;
+
+    target.current = scroll;
+
+    // Smooth scroll transition
+    current.current +=
+      (target.current - current.current) *
+      Math.min(delta * 2, 1);
+
+    const array =
+      particles.current.geometry.attributes.position.array;
+
+    for (let i = 0; i < count; i++) {
+      const index = i * 3;
+      const seed = seeds[i];
+
+      const shift = current.current * Math.PI * 4;
+
+      const wave = Math.sin(
+        time.current * seed.speed + seed.phase
+      );
+
+      // Particles dynamically change their positions
+      const targetX =
+        original[index] +
+        Math.sin(shift + seed.phase) * seed.x * 1.4;
+
+      const targetY =
+        original[index + 1] +
+        Math.cos(shift * 0.7 + seed.phase) * seed.y * 1.2;
+
+      const targetZ =
+        original[index + 2] +
+        Math.sin(shift * 0.5 + seed.phase) * seed.z * 1.5;
+
+      // Smooth particle movement
+      array[index] +=
+        (targetX + wave * 0.08 - array[index]) *
+        Math.min(delta * 2, 1);
+
+      array[index + 1] +=
+        (targetY - array[index + 1]) *
+        Math.min(delta * 2, 1);
+
+      array[index + 2] +=
+        (targetZ - array[index + 2]) *
+        Math.min(delta * 2, 1);
+    }
+
+    particles.current.geometry.attributes.position.needsUpdate = true;
+
+    // Gentle mouse-based movement
+    particles.current.rotation.y +=
+      (pointer.x * 0.035 - particles.current.rotation.y) *
+      Math.min(delta, 1);
+
+    particles.current.rotation.x +=
+      (-pointer.y * 0.025 - particles.current.rotation.x) *
+      Math.min(delta, 1);
+  });
 
   return (
-    <group ref={group}>
-      <mesh ref={knot}>
-        <torusKnotGeometry args={[1.7, 0.42, 180, 18, 2, 3]} />
-        <meshBasicMaterial color={ink} wireframe transparent opacity={0.3} />
-      </mesh>
-      <mesh ref={core}>
-        <icosahedronGeometry args={[0.85, 1]} />
-        <meshBasicMaterial color={gold} wireframe />
-      </mesh>
-      <mesh rotation={[1.2, 0, 0.4]}>
-        <torusGeometry args={[2.9, 0.012, 8, 120]} />
-        <meshBasicMaterial color={blue} />
-      </mesh>
-      <mesh rotation={[0.3, 1.1, 0]}>
-        <torusGeometry args={[3.5, 0.012, 8, 120]} />
-        <meshBasicMaterial color={gold} />
-      </mesh>
-      {cubes.map((pos, i) => (
-        <Float key={i} speed={1.2 + i * 0.2} rotationIntensity={1.6} floatIntensity={1.4}>
-          <mesh position={pos}>
-            <boxGeometry args={[0.55, 0.55, 0.55]} />
-            <meshBasicMaterial color={i % 2 ? blue : ink} wireframe transparent opacity={0.7} />
-          </mesh>
-        </Float>
-      ))}
-      <Points positions={dust} stride={3}>
-        <PointMaterial size={0.03} color={ink} transparent opacity={0.45} sizeAttenuation depthWrite={false} />
-      </Points>
-    </group>
-  )
+    <Points
+      ref={particles}
+      positions={positions}
+      stride={3}
+    >
+      <PointMaterial
+        transparent
+        color={dark ? "#c2c9df" : "#536384"}
+        size={0.035}
+        sizeAttenuation
+        opacity={dark ? 0.48 : 0.38}
+        depthWrite={false}
+        blending={THREE.NormalBlending}
+      />
+    </Points>
+  );
 }
 
 export default function Scene({ dark }) {
   return (
     <div id="scene" aria-hidden="true">
-      <Canvas camera={{ position: [0, 0, 9], fov: 50 }} dpr={[1, 1.75]}>
-        <World dark={dark} />
+      <Canvas
+        camera={{
+          position: [0, 0, 9],
+          fov: 55,
+        }}
+        dpr={[1, 1.5]}
+        gl={{
+          alpha: true,
+          antialias: true,
+        }}
+      >
+        <ParticleWorld dark={dark} />
       </Canvas>
     </div>
-  )
+  );
 }
